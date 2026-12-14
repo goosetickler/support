@@ -209,11 +209,12 @@
 <body>
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow">Support & Privacy</div>
+      <div class="eyebrow">Support &amp; Privacy · Version 1.0.7</div>
       <h1 class="brand"><span>GRIDIRON</span><span class="guide"> GUIDE</span></h1>
       <p class="hero-copy">
-        Get help with Gridiron Guide, find answers to common questions,
-        or review the app's privacy policy.
+        New in 1.0.7 — switch between NFL, college football, NBA, NHL, MLS,
+        Premier League, Formula 1, MMA and tennis. Tap the sport selector above
+        the schedule, then choose a date range to see what’s on.
       </p>
 
       <div class="actions">
@@ -227,16 +228,16 @@
       <article class="card">
         <h2>Where to Watch</h2>
         <p>
-          Gridiron Guide shows known TV networks and streaming providers for NFL games.
-          Tap <strong>Watch</strong> to open a supported provider app or website when available.
+          Check the event card for TV, streaming and radio options. Tap a provider
+          to open its app or website when a link is available.
         </p>
         <p>Provider access may require a separate subscription, TV package, or account.</p>
       </article>
 
       <article class="card">
-        <h2>Local TV Market</h2>
+        <h2>Local NFL Broadcasts</h2>
         <p>
-          Local CBS and FOX availability can depend on your TV market.
+          Local CBS and FOX coverage for NFL games can depend on your TV market.
           Open <strong>Settings → Location &amp; DIRECTV</strong> and either enter your
           5-digit ZIP code or tap <strong>Use location</strong>.
         </p>
@@ -246,18 +247,27 @@
         <h2>Scores &amp; Refreshing</h2>
         <p>
           Gridiron Guide updates live game status automatically. You can also tap
-          <strong>Refresh</strong> to request the latest current-week game data.
+          <strong>Refresh</strong> to request the latest data for the selected sport and dates.
         </p>
-        <p>Final-game information may be cached on your device to improve startup speed.</p>
+        <p>Previously loaded schedules and results may be available offline. Connect to the internet for live updates.</p>
       </article>
 
       <article class="card">
-        <h2>Provider Links</h2>
-        <p>
-          Gridiron Guide does not host or stream games. Watch links open legitimate
-          third-party provider apps or websites. Availability can vary by device,
-          provider, account, subscription, and region.
-        </p>
+        <h2>Favorite Teams</h2>
+        <p>Open <strong>Settings</strong>, expand your sport under favorite teams
+          and select your teams. Look for a gold outline on their games and results.</p>
+      </article>
+
+      <article class="card">
+        <h2>Game Reminders</h2>
+        <p>Tap the bell on an upcoming event to set a reminder. Allow notifications
+          when prompted so your device can alert you.</p>
+      </article>
+
+      <article class="card">
+        <h2>NFL Fantasy Football</h2>
+        <p>Choose <strong>NFL → Fantasy</strong> to explore weekly leaders and waiver picks.
+          Turn on weekly waiver wire alerts in Settings for a Tuesday reminder.</p>
       </article>
     </section>
 
@@ -266,7 +276,7 @@
       <h2>Frequently Asked Questions</h2>
 
       <details>
-        <summary>Does Gridiron Guide stream NFL games?</summary>
+        <summary>Does Gridiron Guide stream games or events?</summary>
         <p>
           No. Gridiron Guide is a schedule, score, and viewing guide. It helps identify
           where a game is available and can open supported third-party apps or websites.
@@ -274,7 +284,7 @@
       </details>
 
       <details>
-        <summary>Why does a game show a different local network than I expected?</summary>
+        <summary>Why does an NFL game show a different local network than I expected?</summary>
         <p>
           Local broadcast availability can vary by market. Confirm your ZIP code or
           use the optional location feature in Settings to identify your local TV market.
@@ -291,7 +301,7 @@
       </details>
 
       <details>
-        <summary>Why are fantasy leaders unavailable for a game?</summary>
+        <summary>Why are NFL fantasy leaders unavailable for a game?</summary>
         <p>
           Fantasy leader information depends on player statistics returned by the
           game-data provider. It is shown for live and final games when the required
@@ -306,18 +316,38 @@
           <strong>Use location</strong> in Settings. You may enter a ZIP code instead.
         </p>
       </details>
+
+      <details>
+        <summary>Why are some options missing when I switch sports?</summary>
+        <p>Local TV listings and fantasy football are NFL features. Other details,
+          including radio links, fight cards and race sessions, depend on the event and provider.</p>
+      </details>
+
+      <details>
+        <summary>What if my schedule looks incomplete?</summary>
+        <p>Check the sport and dates, select <strong>All</strong>, then tap
+          <strong>Refresh</strong> while online. If some dates still won’t load,
+          try again later. Providers may add event times and broadcasts closer to the start.</p>
+      </details>
+
+      <details>
+        <summary>Why didn’t I get a reminder?</summary>
+        <p>On your iPhone, open <strong>Settings → Notifications → Gridiron Guide</strong>
+          and turn on <strong>Allow Notifications</strong>. Check whether a Focus
+          mode is silencing alerts.</p>
+      </details>
     </section>
 
     <section id="privacy" class="card privacy">
       <div class="eyebrow">Privacy Policy</div>
       <h2>Gridiron Guide Privacy Policy</h2>
-      <div class="updated">Last updated: September 4, 2026</div>
+      <div class="updated">Last updated: December 13, 2026</div>
 
       <div class="privacy-section">
         <h3>Overview</h3>
         <p>
-          Gridiron Guide is designed to work without user accounts, advertising,
-          analytics SDKs, or a developer-operated backend. The developer does not
+          Gridiron Guide is designed to work without user accounts, advertising
+          or analytics SDKs. The developer does not
           collect, sell, or use personal information for advertising or tracking.
         </p>
       </div>
@@ -343,9 +373,10 @@
       <div class="privacy-section">
         <h3>Game and Reference Data</h3>
         <p>
-          The app connects to third-party internet services to retrieve public NFL
-          schedule, score, player-statistics, broadcast, and market-reference data.
-          These requests are used to provide the app's core functionality.
+          The app requests sports schedules, scores, standings, player statistics,
+          fantasy football data, event details and broadcast listings from third-party
+          services. It also downloads reference data, including local NFL coverage
+          information, from files hosted on GitHub.
         </p>
         <p>
           As with normal internet connections, the third-party service receiving a
@@ -356,10 +387,17 @@
       </div>
 
       <div class="privacy-section">
+        <h3>Notifications and Reminders</h3>
+        <p>With your permission, Gridiron Guide schedules game reminders and weekly
+          waiver wire alerts locally on your device. You can change notification
+          permissions in iOS Settings at any time.</p>
+      </div>
+
+      <div class="privacy-section">
         <h3>Local Storage</h3>
         <p>
           Gridiron Guide stores certain preferences and cached app data locally on
-          your device. This can include provider preferences, favorite teams, schedule
+          your device. This can include notification settings, provider preferences, favorite teams, schedule
           and score caches, final-game fantasy leaders, ZIP/market settings, and other
           settings needed to make the app faster and preserve your choices.
         </p>
@@ -414,15 +452,15 @@
 
     <section class="card contact">
       <strong>Still need help?</strong>
-      <p>Contact the developer and include your device model, iOS version, and a description of the issue.</p>
+      <p>Contact the developer and include your device model, iOS version, app version, sport, event date and a description of the issue.</p>
       <a class="btn primary" href="mailto:mkrystek@gmail.com?subject=Gridiron%20Guide%20Support">Email Support</a>
     </section>
 
     <div class="note">
       <strong>About Gridiron Guide:</strong>
-      Gridiron Guide is an independent viewing guide and is not affiliated with or
-      endorsed by the NFL or the third-party networks and streaming services referenced
-      in the app.
+      Gridiron Guide is an independent sports viewing guide. No league, governing body,
+      team, broadcaster or streaming provider is affiliated with or endorses the app.
+      Trademarks and logos belong to their respective owners.
     </div>
 
     <footer>
