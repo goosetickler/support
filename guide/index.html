@@ -55,27 +55,26 @@ footer{margin-bottom:22px}
 <div class="demo">
 <div class="game">
 <div class="game-top"><span id="kick"></span><strong id="clock"></strong><span><span class="local" id="local">⌂ LOCAL</span><span class="live">LIVE</span></span></div>
-<div class="score">
-<div class="side" id="away"></div><b class="points" id="a"></b><span class="at">@</span><b class="points" id="b"></b><div class="side" id="home"></div>
-</div>
+<button type="button" class="score" aria-label="Show player stats" aria-expanded="false" aria-controls="leaders">
+<span class="side" id="away"></span><b class="points" id="a"></b><span class="at">@</span><b class="points" id="b"></b><span class="side" id="home"></span>
+</button>
 <div class="controls">
 <div class="media">
 <a id="watch" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8 20 12 6 20.2Z"/></svg><span class="pill" id="pill"></span></a>
-<button class="more" aria-label="Choose another demo provider" aria-controls="providers" aria-expanded="false"></button>
+<button class="more" aria-label="Show watch options" aria-controls="providers" aria-expanded="false"></button>
 </div>
 <div class="media">
 <button id="radio" aria-controls="stations" aria-expanded="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="13" width="5" height="9" rx="2"/><rect x="16" y="13" width="5" height="9" rx="2"/></svg><span id="station"></span></button>
 <button class="more" aria-label="Demo radio options" aria-controls="stations" aria-expanded="false"></button>
 </div>
 </div>
-<nav id="providers" class="choices" aria-label="Preview another provider" hidden></nav>
-<div id="stations" class="choices" hidden></div>
-<button class="handle" aria-label="Open simulated game stats" aria-haspopup="dialog"></button>
+<nav id="providers" class="media-panel" data-panel="watch" aria-label="More viewing options" hidden></nav>
+<div id="stations" class="media-panel" data-panel="listen" hidden></div>
+<div id="leaders" aria-label="Simulated player stats" hidden></div>
+<button class="handle" aria-label="Show player stats" aria-controls="leaders" aria-expanded="false"></button>
 </div>
-<div class="tools"><button class="stats" aria-haspopup="dialog">Game stats ↗</button><button id="pause">Pause</button><button id="next">Next play →</button></div>
-<dialog aria-labelledby="heading"><button class="close">Close</button><p class="label">Simulated game</p><h3 id="heading"></h3><div id="numbers"></div></dialog>
 </div>
-<figcaption>Simulated game · <span id="service"></span> opens the provider site.<br>Switch providers with the arrow beside the viewing pill.</figcaption>
+<figcaption>Simulated game · <span id="service"></span> and other viewing links open provider sites.</figcaption>
 </figure>
 
 </section>
