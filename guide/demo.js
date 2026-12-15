@@ -1,6 +1,10 @@
 "use strict";
 const el=id=>document.getElementById(id);
 const providers={
+  dazn:["DAZN","DAZN","https://www.dazn.com/","#111316","#f9ff33","#eaff30"],
+  sportsnet:["SN+","Sportsnet+","https://www.sportsnetplus.ca/","#093071","#ffffff","#3371c5"],
+  sling:["SLING","Sling TV","https://www.sling.com/","#103858","#53d3fa","#278bb6"],
+  tennistv:["Tennis TV","Tennis TV","https://www.tennistv.com/","#112e77","#ffffff","#477ee6"],
   youtubetv:["YT TV","YouTube TV","https://tv.youtube.com/","#a12039","#fff3f4","#d03b53"],
   hulu:["HULU","Hulu + Live TV","https://www.hulu.com/live-tv","#137b4b","#ceffe9","#249966"],
   directv:["DIRECTV","DIRECTV","https://www.directv.com/","#14517a","#d0f2ff","#287da7"],
@@ -33,12 +37,27 @@ document.querySelectorAll(".demo [aria-controls]").forEach(btn=>btn.onclick=()=>
   if(id!=="leaders")expand(id==="providers"?"stations":"providers",false);
   expand(id,el(id).hidden);
 });
+const hockey=[
+  [["C","J. North","1 G · 1 A · 4 SOG"],["D","E. Craig","0 G · 2 A · 2 SOG"],["G","M. Lake","24 SV · .960 SV%"]],
+  [["LW","S. Nash","1 G · 0 A · 3 SOG"],["C","P. Grant","0 G · 1 A · 5 SOG"],["G","J. Rose","21 SV · .913 SV%"]]
+];
+const tennis=[
+  [["A","Leo Arden","6–4 · 3–2"],["1ST","1st serve","68% in · 76% won"],["ACE","Aces","7 aces · 2 double faults"]],
+  [["B","Max Vale","4–6 · 2–3"],["1ST","1st serve","61% in · 71% won"],["ACE","Aces","4 aces · 3 double faults"]]
+];
 function select(){
   const hash=location.hash.slice(1).toLowerCase();
   if((hash==="coverage"||hash==="publisher")&&el("pill").textContent)return;
   const key=Object.hasOwn(providers,hash)?hash:"fox";
   const [pill,name,url,fill,ink,edge]=providers[key];
   const mls=key==="apple";
+  const ice=key==="sportsnet"||key==="dazn";
+  const singles=key==="tennistv";
+  const special=singles||ice;
+  document.querySelector(".at").textContent=singles?"vs":"@";
+  document.querySelector('[aria-controls="providers"]').hidden=special;
+  el("radio").parentElement.hidden=special;
+  el("watch").parentElement.style.maxWidth=special?"49%":"";
 
   el("pill").textContent=pill;
   el("pill").style.cssText="--fill:"+fill+";--ink:"+ink+";--edge:"+edge;
@@ -54,7 +73,8 @@ function select(){
     fubo:["fox","youtubetv","directv"],fox:["youtubetv","hulu","directv","nflplus"],
     paramount:["youtubetv","hulu","directv","nflplus"]
   };
-  const options=alternatives[key]||["fox","fubo"];
+  if(special)el("kick").textContent=singles?"ATP · SINGLES":"NHL · SAT";
+  const options=special?[]:alternatives[key]||["fox","fubo"];
   el("providers").innerHTML=options.filter(k=>k!==key).map(k=>{
     const [label,service,href]=providers[k];
     return `<a class="media-option" aria-label="Visit ${service} in a new tab" href="${href}" target="_blank" rel="noopener noreferrer"><span class="media-network-pill media-provider-${k}">${label}</span><small aria-hidden="true">↗</small></a>`;
@@ -62,18 +82,26 @@ function select(){
   el("station").textContent=mls?"950 AM":"710 AM";
   el("stations").innerHTML=`<div class="station">${el("station").textContent}<small>SEATTLE · AWAY RADIO</small></div><div class="station">${mls?"ESPN LA":"93.1 FM"}<small>LOS ANGELES · HOME RADIO</small></div>`;
   function side(id,abbr,title,record,colors){
-    const icon=mls?'<span class="crest">'+abbr+'</span>':'<img alt="" src="'+ggHelmetUrl(...colors)+'">';
+    const icon=mls||special?'<span class="crest">'+abbr+'</span>':'<img alt="" src="'+ggHelmetUrl(...colors)+'">';
     el(id).innerHTML='<span>'+icon+'<small>'+record+'</small></span><span>'+title+'</span>';
   }
+  if(ice){
+    side("away","TOR","Leafs","15-8-3");
+    side("home","MTL","Canadiens","14-9-3");
+  }else if(singles){
+    side("away","A","Arden","6–4");
+    side("home","B","Vale","4–6");
+  }else{
   side("away","SEA",mls?"Seattle":"Seahawks",mls?"8-4-3":"9-3",["#012444","#69bf29"]);
   side("home","LA",mls?"LAFC":"Rams",mls?"9-3-3":"8-4",["#013693","#fda403"]);
 
-  el("a").textContent=mls?"1":"17";
-  el("b").textContent=mls?"1":"20";
-  el("clock").textContent=mls?"72′":"Q4 · 3:32";
-  el("a").classList.toggle("ball",!mls);
-  el("leaders").innerHTML=(mls?soccer:football).map((players,i)=>
-    `<div role="group" aria-label="${i?"Los Angeles":"Seattle"}">${players.map(([pos,name,line])=>
+  }
+  el("a").textContent=singles?"3":ice?"2":mls?"1":"17";
+  el("b").textContent=singles?"2":ice||mls?"1":"20";
+  el("clock").textContent=singles?"SET 2":ice?"P3 · 8:21":mls?"72′":"Q4 · 3:32";
+  el("a").classList.toggle("ball",!mls&&!special);
+  el("leaders").innerHTML=(singles?tennis:ice?hockey:mls?soccer:football).map((players,i)=>
+    `<div role="group" aria-label="${singles?["Arden","Vale"][i]:ice?["Toronto","Montreal"][i]:i?"Los Angeles":"Seattle"}">${players.map(([pos,name,line])=>
       `<div class="player"><b>${pos}</b>${name}<small>${line}</small></div>`).join("")}</div>`).join("");
   ["leaders","providers","stations"].forEach(id=>expand(id,false));
 }
