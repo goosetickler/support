@@ -31,16 +31,12 @@ p,figcaption,footer{color:#bdccde}
 .cta{background:#68e4bc;color:#061925;border-radius:12px;padding:13px 19px;text-decoration:none}
 .cta:hover{background:white;color:#061925}
 figure{margin:0}
-.card{background:linear-gradient(135deg,#192941,#070f1e);border:1px solid #49637b;padding:clamp(16px,3vw,30px);border-radius:24px;box-shadow:0 22px 52px #02091366}
-.teams{display:flex;align-items:center;justify-content:space-between;margin:28px 0;font-size:clamp(19px,2.3vw,31px);font-weight:900;font-style:italic;letter-spacing:-.045em}
-.teams small{font-style:normal;color:#a6b6ca}
-.option{background:#13283e;border:1px solid #33506c;border-radius:13px;padding:12px 15px;margin-top:9px;font-size:15px}
-figcaption{font-size:13px;text-align:center;margin-top:16px}
 .columns{align-items:start}
 article+article{margin-top:27px}
 footer{margin-bottom:22px}
-@media(max-width:760px){.hero,.columns{grid-template-columns:1fr;gap:32px}section{padding:36px 0}.row{gap:8px}header{gap:10px}.brand{font-size:17px}.option{font-size:14px}}
+@media(max-width:760px){.hero,.columns{grid-template-columns:1fr;gap:32px}section{padding:36px 0}.row{gap:8px}header{gap:10px}.brand{font-size:17px}}
 </style>
+<link rel="stylesheet" href="./demo.css">
 </head>
 <body>
 <header>
@@ -56,15 +52,32 @@ footer{margin-bottom:22px}
 <div class="actions"><a class="cta" href="https://apps.apple.com/us/app/gridiron-guide/id6808693433">View on the App Store ↗</a><a href="#coverage">Explore coverage</a></div>
 </div>
 <figure>
-<div class="card">
-<div class="row label"><span>NFL · Sunday</span><span>1:25 PM PT</span></div>
-<div class="teams"><span>Seattle</span><small>@</small><span>Los Angeles</span></div>
-<div class="row option"><span>Local TV</span><strong>FOX</strong></div>
-<div class="row option"><span>Streaming</span><strong>Fubo</strong></div>
-<div class="row option"><span>Radio</span><strong>710 AM</strong></div>
+<div class="demo">
+<div class="game">
+<div class="game-top"><span id="kick"></span><strong id="clock"></strong><span><span class="local" id="local">⌂ LOCAL</span><span class="live">LIVE</span></span></div>
+<div class="score">
+<div class="side" id="away"></div><b class="points" id="a"></b><span class="at">@</span><b class="points" id="b"></b><div class="side" id="home"></div>
 </div>
-<figcaption>Illustrative game card · Sample listings only</figcaption>
+<div class="controls">
+<div class="media">
+<a id="watch" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8 20 12 6 20.2Z"/></svg><span class="pill" id="pill"></span></a>
+<button class="more" aria-label="Choose another demo provider" aria-controls="providers" aria-expanded="false"></button>
+</div>
+<div class="media">
+<button id="radio" aria-controls="stations" aria-expanded="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="13" width="5" height="9" rx="2"/><rect x="16" y="13" width="5" height="9" rx="2"/></svg><span id="station"></span></button>
+<button class="more" aria-label="Demo radio options" aria-controls="stations" aria-expanded="false"></button>
+</div>
+</div>
+<nav id="providers" class="choices" aria-label="Preview another provider" hidden></nav>
+<div id="stations" class="choices" hidden></div>
+<button class="handle" aria-label="Open simulated game stats" aria-haspopup="dialog"></button>
+</div>
+<div class="tools"><button class="stats" aria-haspopup="dialog">Game stats ↗</button><button id="pause">Pause</button><button id="next">Next play →</button></div>
+<dialog aria-labelledby="heading"><button class="close">Close</button><p class="label">Simulated game</p><h3 id="heading"></h3><div id="numbers"></div></dialog>
+</div>
+<figcaption>Simulated game · <span id="service"></span> opens the provider site.<br>Switch providers with the arrow beside the viewing pill.</figcaption>
 </figure>
+
 </section>
 <section class="columns" id="coverage">
 <div>
@@ -97,5 +110,7 @@ footer{margin-bottom:22px}
 </section>
 </main>
 <footer><span>© 2026 Matthew Krystek</span><nav class="row"><a href="../#faq">FAQs</a><a href="../#privacy">Privacy policy</a><a href="mailto:mkrystek@gmail.com">Email</a></nav></footer>
+<script src="./helmets.js"></script>
+<script src="./demo.js"></script>
 </body>
 </html>
