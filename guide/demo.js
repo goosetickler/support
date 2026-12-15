@@ -1,5 +1,13 @@
 "use strict";
 const el=id=>document.getElementById(id);
+const radioDemos={
+  siriusxm:["SiriusXM","https://www.siriusxm.com/"],
+  iheart:["iHeartRadio","https://www.iheart.com/"],
+  westwoodone:["Westwood One","https://www.westwoodonesports.com/"],
+  tunein:["TuneIn","https://tunein.com/"],
+  audacy:["Audacy","https://www.audacy.com/"],
+  radionet:["radio.net","https://www.radio.net/"]
+};
 const providers={
   dazn:["DAZN","DAZN","https://www.dazn.com/","#111316","#f9ff33","#eaff30"],
   sportsnet:["SN+","Sportsnet+","https://www.sportsnetplus.ca/","#093071","#ffffff","#3371c5"],
@@ -81,6 +89,25 @@ function select(){
   }).join("");
   el("station").textContent=mls?"950 AM":"710 AM";
   el("stations").innerHTML=`<div class="station">${el("station").textContent}<small>SEATTLE · AWAY RADIO</small></div><div class="station">${mls?"ESPN LA":"93.1 FM"}<small>LOS ANGELES · HOME RADIO</small></div>`;
+  const caption=el("service").parentElement;
+  if(!caption.dataset.original)caption.dataset.original=caption.innerHTML;
+  caption.innerHTML=caption.dataset.original;
+  el("service").textContent=name;
+  if(Object.hasOwn(radioDemos,hash)){
+    const [brand,href]=radioDemos[hash];
+    el("station").textContent=brand;
+    el("station").style.fontSize="0.92em";
+    caption.replaceChildren("Simulated game · Tap ",el("service")," for an example radio link. Game availability varies by location.");
+    el("service").textContent=brand;
+    const link=document.createElement("a");
+    link.href=href;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.className="station";
+    link.style.display="block";
+    link.textContent=brand+" ↗";
+    el("stations").prepend(link);
+  }else el("station").style.fontSize="";
   function side(id,abbr,title,record,colors){
     const icon=mls||special?'<span class="crest">'+abbr+'</span>':'<img alt="" src="'+ggHelmetUrl(...colors)+'">';
     el(id).innerHTML='<span>'+icon+'<small>'+record+'</small></span><span>'+title+'</span>';
